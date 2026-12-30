@@ -74,6 +74,7 @@ $ git remote add origin https://github.com/<TON_USER>/linux-enterprise-server.gi
 Avant toute configuration, le système est mis à jour pour appliquer les derniers 
 correctifs de sécurité et les mises à jour de stabilité.
 
+```bash
 $ sudo apt update
 $ sudo apt upgrade -y
 
@@ -85,17 +86,20 @@ Plusieurs utilitaires sont installés pour faciliter l'administration et le diag
 - **curl, wget** : téléchargement de fichiers et tests HTTP
 - **htop** : surveillance des processus en temps réel
 - **net-tools** : utilitaires réseau (ifconfig, netstat)
+- **vim** : éditeur de texte en ligne de commande
 - **bash-completion** : autocomplétion des commandes
 - **acl** : gestion des listes de contrôle d'accès
 - **tree** : affichage de l'arborescence des dossiers
 
-$ sudo apt install -y git curl wget htop net-tools bash-completion acl tree
+```bash
+$ sudo apt install -y git curl wget htop net-tools vim bash-completion acl tree
 
 ### 2.3. Configuration du hostname
 
 Le serveur reçoit un nom d'hôte explicite pour faciliter son identification dans 
 les journaux et les connexions SSH.
 
+```bash
 $ sudo hostnamectl set-hostname prod-server
 $ hostname
 prod-server
