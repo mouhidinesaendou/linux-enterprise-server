@@ -125,3 +125,75 @@ $ free -h
 $ git add docs/
 $ git commit -m "docs: Partie II - Installation et configuration initiale du serveur"
 $ git push
+
+
+## Création des groupes utilisateurs
+
+Afin d'organiser les comptes utilisateurs et de faciliter la gestion des permissions, trois groupes ont été créés sur le serveur Linux.
+
+Les commandes utilisées sont :
+
+```bash
+sudo groupadd admins
+sudo groupadd developers
+sudo groupadd auditors
+```
+
+Les groupes correspondent aux catégories suivantes :
+
+- **admins** : administrateurs du serveur.
+- **developers** : utilisateurs chargés du développement des applications.
+- **auditors** : utilisateurs chargés de l'audit et de la consultation des informations.
+
+La création des groupes a été vérifiée avec la commande :
+
+```bash
+getent group admins developers auditors
+```
+
+Cette organisation servira de base à la définition des permissions et des droits d'accès aux ressources du serveur.
+
+
+### 3.1. Création des groupes
+
+La gestion des accès repose sur une séparation des rôles. Trois groupes sont créés pour isoler les responsabilités :
+
+- `admins` : accès complet à la configuration système.
+- `developers` : accès aux fichiers applicatifs.
+- `auditors` : accès en lecture seule aux journaux.
+
+La commande `getent` vérifie la création effective des groupes dans le système.
+
+3.2. Création des utilisateurs
+
+### 3.2. Création des utilisateurs
+
+Les utilisateurs sont créés avec un répertoire personnel (`-m`) et un shell par défaut (`-s /bin/bash`). Le groupe principal définit leur rôle par défaut, les groupes secondaires étendent leurs permissions.
+
+| Utilisateur | Groupe principal | Groupe secondaire | Rôle |
+|-------------|------------------|-------------------|------|
+| karim       | developers       | admins            | Administrateur |
+| bacar         | developers       | -                 | Développeur |
+| chaher     | developers       | -                 | Développeur |
+| djana       | auditors         | -                 | Auditeur |
+
+
+### 3.3. Configuration des droits sudo
+
+Les droits d'administration sont délégués via le groupe `admins`. 
+La configuration est placée dans `/etc/sudoers.d/admins` pour éviter de modifier le fichier `sudoers` principal. 
+Cette méthode réduit les risques d'erreur de syntaxe qui pourraient bloquer l'accès root.
+
+Les permissions du fichier sont fixées à 440, comme l'exige la commande `sudo`.
+
+### 3.4. Vérification et tests
+
+Les commandes `id` vérifient l'appartenance aux groupes. 
+Les tests `sudo` valident la politique de sécurité : `karim` peut exécuter des commandes root, 
+tandis que `bacar` reçoit un message d'erreur indiquant qu'il ne figure pas dans le fichier sudoers.
+
+
+$ git add docs/
+$ git commit -m "docs: Partie III - Gestion des utilisateurs et des groupes"
+$ git push
+
